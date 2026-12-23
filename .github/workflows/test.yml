@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: prantlf/setup-v-action@92f20bea50d2c9931a28c96bb4997a3c7357baf0 # v4
+      - uses: prantlf/setup-v-action@a7a7885e796b0f31dfe56053066e5ea2fe7eb9bd # v4.1.0
         with:
           version: 0.5.2
       - run: v test .
@@ -30,7 +30,7 @@ jobs:
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: prantlf/setup-v-action@92f20bea50d2c9931a28c96bb4997a3c7357baf0 # v4
+      - uses: prantlf/setup-v-action@a7a7885e796b0f31dfe56053066e5ea2fe7eb9bd # v4.1.0
         with:
           version: 0.5.2
       - name: Test with the Microsoft C compiler
