@@ -1,10 +1,13 @@
-module h264
-
 // Parses H.264 NAL headers, parameter sets and slice metadata for decoder setup.
 // Callers supply bounded, unescaped NAL/RBSP bytes and manage decoded pictures;
 // this module neither extracts container data nor decodes pixels.
 // Syntax reference: Rec. ITU-T H.264 (08/2021).
 // Implementation reference: https://github.com/aizvorski/h264bitstream/
+module h264
+
+const initial_scaling_list_value = i32(8)
+const scaling_list_modulus = i32(256)
+const extended_sar_aspect_ratio_idc = u32(255)
 
 // NalStartCode holds the three-byte Annex-B prefix; parsing does not strip it.
 pub struct NalStartCode {
@@ -385,14 +388,14 @@ pub fn (mut nal NetworkAbstractionLayerHeader) read_nal_header(mut b Bitstream) 
 // read_scaling_list writes decoded entries into caller-provided storage.
 // Provide at least size_of_scaling_list entries and a valid writable flag pointer.
 pub fn (mut b Bitstream) read_scaling_list(mut scaling_list []i32, size_of_scaling_list i32, use_default_scaling_matrix_flag &u32) {
-	mut last_scale := i32(8)
-	mut next_scale := i32(8)
+	mut last_scale := initial_scaling_list_value
+	mut next_scale := initial_scaling_list_value
 	mut delta_scale := i32(0)
 
 	for j in 0 .. size_of_scaling_list {
 		if next_scale != 0 {
 			delta_scale = b.se()
-			next_scale = (last_scale + delta_scale + 256) % 256
+			next_scale = (last_scale + delta_scale + scaling_list_modulus) % scaling_list_modulus
 			if j == 0 && next_scale == 0 {
 				unsafe {
 					*use_default_scaling_matrix_flag = 1
@@ -446,8 +449,7 @@ pub fn (mut sps SequenceParameterSet) read_vui_parameters(mut b Bitstream) {
 	sps.vui.aspect_ratio_info_present_flag = b.u1()
 	if sps.vui.aspect_ratio_info_present_flag != 0 {
 		sps.vui.aspect_ratio_idc = b.u(8)
-		// Extended SAR
-		if sps.vui.aspect_ratio_idc == 255 {
+		if sps.vui.aspect_ratio_idc == extended_sar_aspect_ratio_idc {
 			sps.vui.sar_width = b.u(16)
 			sps.vui.sar_height = b.u(16)
 		}
