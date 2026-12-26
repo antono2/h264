@@ -47,20 +47,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: vlang/v
-          ref: 0dc6a692ed5333cbe3f05ff63ae0766f0333038a
+          ref: c5ebb0e4edb70f251f2199af7bf9d32aa85d756f
           path: toolchain/v
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: vlang/vc
-          ref: 8af812feb76c678abd86a8e682fd9ab2790e519c
+          ref: 27d6a10ef53c87e989bec542bfd0d2049ea79
           path: toolchain/v/vc
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: vlang/tccbin
-          ref: d6e7ac1b1bcc98aed734a6ecbfa8509f24606c74
+          ref: 60d606e37e6afe1ac5801fd88c55036a56b7caae
           path: toolchain/v/thirdparty/tcc
       - run: make -C toolchain/v local=1
-      - run: toolchain/v/v -new-compiler -cc tcc test source
+      - run: toolchain/v/v -cc tcc test source
 
   test:
     if: always()
