@@ -95,7 +95,9 @@ High-profile SPS/PPS parsing used by the player. HRD buffering syntax tests cove
 one, two and the maximum 32 CPB entries, including alignment of the following
 delay fields. Counts beyond 32 entries are rejected by an assertion.
 
-CI also runs strict V3 with TinyCC on Linux, using a pinned compiler snapshot.
+CI also runs strict V3 with TinyCC on Linux, using a tested snapshot of V master
+recorded in [the workflow](.github/workflows/test.yml). If a newer compiler
+regresses, V 0.5.2 is the tested fallback for the same commands above.
 The regression samples cover custom SPS/PPS scaling lists and the default-list
 flag. Scaling lists are copied explicitly into their fixed storage arrays.
 
